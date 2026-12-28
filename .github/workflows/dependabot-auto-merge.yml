@@ -61,8 +61,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh pr edit "$PR_URL" --add-label "needs-review"
 
-      - name: Label major updates for manual review
-        if: steps.metadata.outputs.update-type == 'version-update:semver-major'
+      # 自動マージの対象にしなかった更新はすべて人に渡す。メジャー更新のほか、種類が取れないもの
+      # （`>=1.0` のような範囲指定の更新は update-type が null になる）も含む
+      - name: Label updates that were not auto-merged
+        if: steps.wait-checks.outcome == 'skipped'
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
