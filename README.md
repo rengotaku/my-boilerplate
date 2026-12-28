@@ -172,6 +172,7 @@ dependabot PR は以下のルールで運用しています:
 |------|------|
 | patch / minor | CI 緑になり次第 **自動でスカッシュマージ**（`.github/workflows/dependabot-auto-merge.yml`） |
 | major | `needs-review` ラベルを付与し、**手動レビュー** |
+| 種類が取れないもの（`>=1.0` のような範囲指定の更新） | major と同じ |
 | security update | `update-type` が patch/minor 相当なら自動マージ、major なら手動レビュー |
 
 兄弟 PR の conflict を減らすため、`.github/dependabot.yml` の各 ecosystem は minor/patch を 1 PR に **groups** で集約しています。
